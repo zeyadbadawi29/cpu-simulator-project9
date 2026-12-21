@@ -34,3 +34,12 @@ g++ -std=c++17 main.cpp cpu.cpp alu_ops.cpp -o cpu
 ```
 
 Expected result of the test program: `R0=7  M[12]=7  PC=3`
+
+## Sample output
+```
+Fetch      | PC=1  | LOAD R0, 10   | R0=0   R1=0   R2=0   R3=0
+Write Back | PC=1  | LOAD R0, 10   | R0=7   R1=0   R2=0   R3=0
+Memory     | PC=2  | STORE R0, 12  | R0=7   R1=0   R2=0   R3=0   | M[12]=7
+Execute    | PC=3  | HALT          | R0=7   R1=0   R2=0   R3=0
+Result: R0=7  M[12]=7  PC=3
+```
