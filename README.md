@@ -2,7 +2,15 @@
 
 Computer Organization and Architecture (501305) · Jadara University
 
-Team: Mohammad Al-Haike, Zeyad Adli Rashad Badawi, Ayham Khaled Al-Hammouri, Amen Ali Al-Wahshat
+## Team
+| Student | ID | Section | Tasks |
+|---|---|---|---|
+| Zeyad Adli Rashad Badawi | 202420758 | 3 | 1. Block diagram, flowchart and test plan · 6. Midterm demo · 7. Six tests with screenshots |
+| Mohammad Al-Haike | 202512145 | 7 | 2. Memory, registers, PC and state table · 3. Five stages with LOAD, STORE and HALT |
+| Ayham Khaled Al-Hammouri | 202510646 | 7 | 4. ADD, SUB, JUMP and error protection |
+| Amen Ali Al-Wahshat | 202410161 | 7 | 5. Main menu, step-by-step mode and merging the program |
+
+Shared by all members: 8. Final report · 9. Committee presentation
 
 ## Processor
 - Instruction memory: 16 cells · Data memory: 16 cells
