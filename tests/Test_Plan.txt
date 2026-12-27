@@ -1,0 +1,74 @@
+Test plan written for build a178ebc (Task 1). Case A was run on that build; cases B-I were run later on the final code, see Test_Plan_B-I_Log.txt.
+
+CPU simulator | Functional test plan
+Build a178ebc: A passed (03_Actual_Trace.txt). B-I require the unfinished Task 4 functions.
+
+Reset PC and R0-R3 to zero before each program. Use zero-based instruction addresses.
+Log Stage, PC, current instruction and R0-R3 after each stage. Inspect memory separately.
+
+A. LOAD / STORE / HALT
+Set dataMemory[10] = 7 and dataMemory[12] = 0.
+0  LOAD R0, 10
+1  STORE R0, 12
+2  HALT
+Check R0 = 0 after LOAD Memory and 7 after Write Back. Check dataMemory[12] = 7 after STORE Memory. At halt PC = 3. No next fetch.
+See 01_Expected_Trace.html for the verified 13-row trace.
+
+B. ADD / SUB
+Set dataMemory[10] = 7 and dataMemory[11] = 3.
+0  LOAD R1, 10
+1  LOAD R2, 11
+2  ADD R1, R2
+3  SUB R1, R2
+4  HALT
+Check after ADD: R1 = 10, R2 = 3. After SUB: R1 = 7, R2 = 3.
+Check both intermediate results. The final value alone cannot distinguish correct operations from two skipped operations.
+R0 and R3 stay zero. Final PC = 5. Record the first stage where R1 changes.
+
+C. Direct JUMP
+Set dataMemory[10] = 7 and dataMemory[11] = 3.
+0  JUMP 5
+1  LOAD R0, 10
+2  HALT
+3  HALT
+4  HALT
+5  LOAD R1, 11
+6  HALT
+Expected fetch addresses: 0, 5, 6. Logged PC just after each fetch: 1, 6, 7.
+Immediately after doJUMP(5), PC = 5. At halt R0 = 0, R1 = 3, R2 = R3 = 0, PC = 7.
+The instruction at 5 must execute. Checking only the final PC would miss a jump to 6.
+
+D. Zero result
+Set dataMemory[10] = 4.
+0  LOAD R1, 10
+1  LOAD R2, 10
+2  SUB R1, R2
+3  HALT
+Expected R1 = 0, R2 = 4, PC = 4.
+
+E. Register bounds (isolated function calls, reset before each case)
+For both doADD and doSUB, test (-1,1), (4,1), (1,-1), (1,4).
+Reject before accessing R. No arithmetic write. Record the actual error response.
+Valid boundary: R3=7, R0=2, use (3,0). Expect 9 for ADD or 5 for SUB. R0 unchanged.
+Reset R0=7 and R3=2 before each call. doADD(0,3) gives R0=9; doSUB(0,3) gives R0=5. R3 remains 2.
+
+F. Direct jump bounds (one isolated call each, start PC=3)
+doJUMP(0) and doJUMP(15): expect PC=0 and PC=15 respectively. Inspect immediately, without fetching.
+doJUMP(-1) and doJUMP(16): reject, never assign an invalid target. Signal an error and stop the CPU. No further fetch.
+Do not infer error handling from the PC after Fetch.
+
+G. Invalid JUMP stops execution
+Run twice, once with target -1 and once with 16. Set dataMemory[10]=7.
+0  JUMP target
+1  LOAD R0, 10
+2  HALT
+Expect a jump error and a stopped CPU. Only instruction 0 is fetched. R0 stays 0. Check the fetch log, not only R0.
+
+H. Valid upper boundary
+0   JUMP 15
+15  HALT
+Fetch only addresses 0 and 15. PC becomes 16 after fetching HALT. This is not a JUMP to 16. Do not fetch slot 16.
+
+I. Ordinary int values
+Reset R0=2, R3=7. doSUB(0,3) gives R0=-5, R3=7. No unsigned 8-bit wrap.
+Use small representable values. No dedicated int overflow protection is required.

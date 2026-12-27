@@ -1,0 +1,254 @@
+Merged program v2 test run - 2026-12-27
+Source: merged_v2.cpp (menu fixes), built with MSVC /std:c++17 /W4, no warnings.
+Every test below was typed into the menu (option 2 = custom program, 3 = set memory, 4 = run).
+
+==================================================================
+T1 LOAD / STORE / HALT (menu option 1)
+Expected: R0=7, M[12]=7, PC=3
+------------------------------------------------------------------
+-------------------------------------------------------------
+Fetch       PC=1   LOAD R0, 10    R0=0    R1=0    R2=0    R3=0   
+Decode      PC=1   LOAD R0, 10    R0=0    R1=0    R2=0    R3=0   
+Execute     PC=1   LOAD R0, 10    R0=0    R1=0    R2=0    R3=0   
+Memory      PC=1   LOAD R0, 10    R0=0    R1=0    R2=0    R3=0   
+Write Back  PC=1   LOAD R0, 10    R0=7    R1=0    R2=0    R3=0   
+Fetch       PC=2   STORE R0, 12   R0=7    R1=0    R2=0    R3=0   
+Decode      PC=2   STORE R0, 12   R0=7    R1=0    R2=0    R3=0   
+Execute     PC=2   STORE R0, 12   R0=7    R1=0    R2=0    R3=0   
+Memory      PC=2   STORE R0, 12   R0=7    R1=0    R2=0    R3=0    | M[12]=7
+Write Back  PC=2   STORE R0, 12   R0=7    R1=0    R2=0    R3=0   
+Fetch       PC=3   HALT           R0=7    R1=0    R2=0    R3=0   
+Decode      PC=3   HALT           R0=7    R1=0    R2=0    R3=0   
+Execute     PC=3   HALT           R0=7    R1=0    R2=0    R3=0   
+
+==================================================================
+T2 HALT at address 0
+Expected: Stop after Execute, PC=1
+------------------------------------------------------------------
+-------------------------------------------------------------
+Fetch       PC=1   HALT           R0=0    R1=0    R2=0    R3=0   
+Decode      PC=1   HALT           R0=0    R1=0    R2=0    R3=0   
+Execute     PC=1   HALT           R0=0    R1=0    R2=0    R3=0   
+
+==================================================================
+T3 LOAD R4, 10
+Expected: Rejected in Decode
+------------------------------------------------------------------
+-------------------------------------------------------------
+Fetch       PC=1   LOAD R4, 10    R0=0    R1=0    R2=0    R3=0   
+Error: bad register or address in LOAD R4, 10 -> CPU stopped
+
+==================================================================
+T4 STORE R0, 16
+Expected: Rejected in Decode
+------------------------------------------------------------------
+-------------------------------------------------------------
+Fetch       PC=1   STORE R0, 16   R0=0    R1=0    R2=0    R3=0   
+Error: bad register or address in STORE R0, 16 -> CPU stopped
+
+==================================================================
+T5 Unknown instruction BAD
+Expected: Rejected in Decode
+------------------------------------------------------------------
+-------------------------------------------------------------
+Fetch       PC=1   BAD            R0=0    R1=0    R2=0    R3=0   
+Error: unknown instruction BAD -> CPU stopped
+
+==================================================================
+T6 PC leaves instruction memory (16 instructions, no HALT)
+Expected: No fetch at PC=16, CPU stopped
+------------------------------------------------------------------
+-------------------------------------------------------------
+Fetch       PC=1   LOAD R0, 0     R0=0    R1=0    R2=0    R3=0   
+Decode      PC=1   LOAD R0, 0     R0=0    R1=0    R2=0    R3=0   
+Execute     PC=1   LOAD R0, 0     R0=0    R1=0    R2=0    R3=0   
+Memory      PC=1   LOAD R0, 0     R0=0    R1=0    R2=0    R3=0   
+Write Back  PC=1   LOAD R0, 0     R0=0    R1=0    R2=0    R3=0   
+Fetch       PC=2   LOAD R0, 0     R0=0    R1=0    R2=0    R3=0   
+Decode      PC=2   LOAD R0, 0     R0=0    R1=0    R2=0    R3=0   
+Execute     PC=2   LOAD R0, 0     R0=0    R1=0    R2=0    R3=0   
+Memory      PC=2   LOAD R0, 0     R0=0    R1=0    R2=0    R3=0   
+Write Back  PC=2   LOAD R0, 0     R0=0    R1=0    R2=0    R3=0   
+Fetch       PC=3   LOAD R0, 0     R0=0    R1=0    R2=0    R3=0   
+Decode      PC=3   LOAD R0, 0     R0=0    R1=0    R2=0    R3=0   
+Execute     PC=3   LOAD R0, 0     R0=0    R1=0    R2=0    R3=0   
+Memory      PC=3   LOAD R0, 0     R0=0    R1=0    R2=0    R3=0   
+Write Back  PC=3   LOAD R0, 0     R0=0    R1=0    R2=0    R3=0   
+Fetch       PC=4   LOAD R0, 0     R0=0    R1=0    R2=0    R3=0   
+Decode      PC=4   LOAD R0, 0     R0=0    R1=0    R2=0    R3=0   
+Execute     PC=4   LOAD R0, 0     R0=0    R1=0    R2=0    R3=0   
+Memory      PC=4   LOAD R0, 0     R0=0    R1=0    R2=0    R3=0   
+Write Back  PC=4   LOAD R0, 0     R0=0    R1=0    R2=0    R3=0   
+Fetch       PC=5   LOAD R0, 0     R0=0    R1=0    R2=0    R3=0   
+Decode      PC=5   LOAD R0, 0     R0=0    R1=0    R2=0    R3=0   
+Execute     PC=5   LOAD R0, 0     R0=0    R1=0    R2=0    R3=0   
+Memory      PC=5   LOAD R0, 0     R0=0    R1=0    R2=0    R3=0   
+Write Back  PC=5   LOAD R0, 0     R0=0    R1=0    R2=0    R3=0   
+Fetch       PC=6   LOAD R0, 0     R0=0    R1=0    R2=0    R3=0   
+Decode      PC=6   LOAD R0, 0     R0=0    R1=0    R2=0    R3=0   
+Execute     PC=6   LOAD R0, 0     R0=0    R1=0    R2=0    R3=0   
+Memory      PC=6   LOAD R0, 0     R0=0    R1=0    R2=0    R3=0   
+Write Back  PC=6   LOAD R0, 0     R0=0    R1=0    R2=0    R3=0   
+Fetch       PC=7   LOAD R0, 0     R0=0    R1=0    R2=0    R3=0   
+Decode      PC=7   LOAD R0, 0     R0=0    R1=0    R2=0    R3=0   
+Execute     PC=7   LOAD R0, 0     R0=0    R1=0    R2=0    R3=0   
+Memory      PC=7   LOAD R0, 0     R0=0    R1=0    R2=0    R3=0   
+Write Back  PC=7   LOAD R0, 0     R0=0    R1=0    R2=0    R3=0   
+Fetch       PC=8   LOAD R0, 0     R0=0    R1=0    R2=0    R3=0   
+Decode      PC=8   LOAD R0, 0     R0=0    R1=0    R2=0    R3=0   
+Execute     PC=8   LOAD R0, 0     R0=0    R1=0    R2=0    R3=0   
+Memory      PC=8   LOAD R0, 0     R0=0    R1=0    R2=0    R3=0   
+Write Back  PC=8   LOAD R0, 0     R0=0    R1=0    R2=0    R3=0   
+Fetch       PC=9   LOAD R0, 0     R0=0    R1=0    R2=0    R3=0   
+Decode      PC=9   LOAD R0, 0     R0=0    R1=0    R2=0    R3=0   
+Execute     PC=9   LOAD R0, 0     R0=0    R1=0    R2=0    R3=0   
+Memory      PC=9   LOAD R0, 0     R0=0    R1=0    R2=0    R3=0   
+Write Back  PC=9   LOAD R0, 0     R0=0    R1=0    R2=0    R3=0   
+Fetch       PC=10  LOAD R0, 0     R0=0    R1=0    R2=0    R3=0   
+Decode      PC=10  LOAD R0, 0     R0=0    R1=0    R2=0    R3=0   
+Execute     PC=10  LOAD R0, 0     R0=0    R1=0    R2=0    R3=0   
+Memory      PC=10  LOAD R0, 0     R0=0    R1=0    R2=0    R3=0   
+Write Back  PC=10  LOAD R0, 0     R0=0    R1=0    R2=0    R3=0   
+Fetch       PC=11  LOAD R0, 0     R0=0    R1=0    R2=0    R3=0   
+Decode      PC=11  LOAD R0, 0     R0=0    R1=0    R2=0    R3=0   
+Execute     PC=11  LOAD R0, 0     R0=0    R1=0    R2=0    R3=0   
+Memory      PC=11  LOAD R0, 0     R0=0    R1=0    R2=0    R3=0   
+Write Back  PC=11  LOAD R0, 0     R0=0    R1=0    R2=0    R3=0   
+Fetch       PC=12  LOAD R0, 0     R0=0    R1=0    R2=0    R3=0   
+Decode      PC=12  LOAD R0, 0     R0=0    R1=0    R2=0    R3=0   
+Execute     PC=12  LOAD R0, 0     R0=0    R1=0    R2=0    R3=0   
+Memory      PC=12  LOAD R0, 0     R0=0    R1=0    R2=0    R3=0   
+Write Back  PC=12  LOAD R0, 0     R0=0    R1=0    R2=0    R3=0   
+Fetch       PC=13  LOAD R0, 0     R0=0    R1=0    R2=0    R3=0   
+Decode      PC=13  LOAD R0, 0     R0=0    R1=0    R2=0    R3=0   
+Execute     PC=13  LOAD R0, 0     R0=0    R1=0    R2=0    R3=0   
+Memory      PC=13  LOAD R0, 0     R0=0    R1=0    R2=0    R3=0   
+Write Back  PC=13  LOAD R0, 0     R0=0    R1=0    R2=0    R3=0   
+Fetch       PC=14  LOAD R0, 0     R0=0    R1=0    R2=0    R3=0   
+Decode      PC=14  LOAD R0, 0     R0=0    R1=0    R2=0    R3=0   
+Execute     PC=14  LOAD R0, 0     R0=0    R1=0    R2=0    R3=0   
+Memory      PC=14  LOAD R0, 0     R0=0    R1=0    R2=0    R3=0   
+Write Back  PC=14  LOAD R0, 0     R0=0    R1=0    R2=0    R3=0   
+Fetch       PC=15  LOAD R0, 0     R0=0    R1=0    R2=0    R3=0   
+Decode      PC=15  LOAD R0, 0     R0=0    R1=0    R2=0    R3=0   
+Execute     PC=15  LOAD R0, 0     R0=0    R1=0    R2=0    R3=0   
+Memory      PC=15  LOAD R0, 0     R0=0    R1=0    R2=0    R3=0   
+Write Back  PC=15  LOAD R0, 0     R0=0    R1=0    R2=0    R3=0   
+Fetch       PC=16  LOAD R0, 0     R0=0    R1=0    R2=0    R3=0   
+Decode      PC=16  LOAD R0, 0     R0=0    R1=0    R2=0    R3=0   
+Execute     PC=16  LOAD R0, 0     R0=0    R1=0    R2=0    R3=0   
+Memory      PC=16  LOAD R0, 0     R0=0    R1=0    R2=0    R3=0   
+Write Back  PC=16  LOAD R0, 0     R0=0    R1=0    R2=0    R3=0   
+Error: PC is outside instruction memory -> CPU stopped
+
+==================================================================
+T7 ADD and SUB with a negative result (M[0]=5, M[1]=3)
+Expected: R1=8, R2=-5, M[2]=8
+------------------------------------------------------------------
+-------------------------------------------------------------
+Fetch       PC=1   LOAD R1, 0     R0=0    R1=0    R2=0    R3=0   
+Decode      PC=1   LOAD R1, 0     R0=0    R1=0    R2=0    R3=0   
+Execute     PC=1   LOAD R1, 0     R0=0    R1=0    R2=0    R3=0   
+Memory      PC=1   LOAD R1, 0     R0=0    R1=0    R2=0    R3=0   
+Write Back  PC=1   LOAD R1, 0     R0=0    R1=5    R2=0    R3=0   
+Fetch       PC=2   LOAD R2, 1     R0=0    R1=5    R2=0    R3=0   
+Decode      PC=2   LOAD R2, 1     R0=0    R1=5    R2=0    R3=0   
+Execute     PC=2   LOAD R2, 1     R0=0    R1=5    R2=0    R3=0   
+Memory      PC=2   LOAD R2, 1     R0=0    R1=5    R2=0    R3=0   
+Write Back  PC=2   LOAD R2, 1     R0=0    R1=5    R2=3    R3=0   
+Fetch       PC=3   ADD R1, R2     R0=0    R1=5    R2=3    R3=0   
+Decode      PC=3   ADD R1, R2     R0=0    R1=5    R2=3    R3=0   
+Execute     PC=3   ADD R1, R2     R0=0    R1=8    R2=3    R3=0   
+Memory      PC=3   ADD R1, R2     R0=0    R1=8    R2=3    R3=0   
+Write Back  PC=3   ADD R1, R2     R0=0    R1=8    R2=3    R3=0   
+Fetch       PC=4   SUB R2, R1     R0=0    R1=8    R2=3    R3=0   
+Decode      PC=4   SUB R2, R1     R0=0    R1=8    R2=3    R3=0   
+Execute     PC=4   SUB R2, R1     R0=0    R1=8    R2=-5   R3=0   
+Memory      PC=4   SUB R2, R1     R0=0    R1=8    R2=-5   R3=0   
+Write Back  PC=4   SUB R2, R1     R0=0    R1=8    R2=-5   R3=0   
+Fetch       PC=5   STORE R1, 2    R0=0    R1=8    R2=-5   R3=0   
+Decode      PC=5   STORE R1, 2    R0=0    R1=8    R2=-5   R3=0   
+Execute     PC=5   STORE R1, 2    R0=0    R1=8    R2=-5   R3=0   
+Memory      PC=5   STORE R1, 2    R0=0    R1=8    R2=-5   R3=0    | M[2]=8
+Write Back  PC=5   STORE R1, 2    R0=0    R1=8    R2=-5   R3=0   
+Fetch       PC=6   HALT           R0=0    R1=8    R2=-5   R3=0   
+Decode      PC=6   HALT           R0=0    R1=8    R2=-5   R3=0   
+Execute     PC=6   HALT           R0=0    R1=8    R2=-5   R3=0   
+
+==================================================================
+T8 Zero result SUB R1, R1 (M[0]=9)
+Expected: R1=0
+------------------------------------------------------------------
+-------------------------------------------------------------
+Fetch       PC=1   LOAD R1, 0     R0=0    R1=0    R2=0    R3=0   
+Decode      PC=1   LOAD R1, 0     R0=0    R1=0    R2=0    R3=0   
+Execute     PC=1   LOAD R1, 0     R0=0    R1=0    R2=0    R3=0   
+Memory      PC=1   LOAD R1, 0     R0=0    R1=0    R2=0    R3=0   
+Write Back  PC=1   LOAD R1, 0     R0=0    R1=9    R2=0    R3=0   
+Fetch       PC=2   SUB R1, R1     R0=0    R1=9    R2=0    R3=0   
+Decode      PC=2   SUB R1, R1     R0=0    R1=9    R2=0    R3=0   
+Execute     PC=2   SUB R1, R1     R0=0    R1=0    R2=0    R3=0   
+Memory      PC=2   SUB R1, R1     R0=0    R1=0    R2=0    R3=0   
+Write Back  PC=2   SUB R1, R1     R0=0    R1=0    R2=0    R3=0   
+Fetch       PC=3   HALT           R0=0    R1=0    R2=0    R3=0   
+Decode      PC=3   HALT           R0=0    R1=0    R2=0    R3=0   
+Execute     PC=3   HALT           R0=0    R1=0    R2=0    R3=0   
+
+==================================================================
+T9 Invalid register ADD R4, R1
+Expected: Rejected in Decode
+------------------------------------------------------------------
+-------------------------------------------------------------
+Fetch       PC=1   ADD R4, R1     R0=0    R1=0    R2=0    R3=0   
+Error: bad register index in ADD R4, R1 -> CPU stopped
+
+==================================================================
+T10 Direct JUMP 2 skips the LOAD at address 1
+Expected: R0 stays 0, PC=3
+------------------------------------------------------------------
+-------------------------------------------------------------
+Fetch       PC=1   JUMP 2         R0=0    R1=0    R2=0    R3=0   
+Decode      PC=1   JUMP 2         R0=0    R1=0    R2=0    R3=0   
+Execute     PC=2   JUMP 2         R0=0    R1=0    R2=0    R3=0   
+Memory      PC=2   JUMP 2         R0=0    R1=0    R2=0    R3=0   
+Write Back  PC=2   JUMP 2         R0=0    R1=0    R2=0    R3=0   
+Fetch       PC=3   HALT           R0=0    R1=0    R2=0    R3=0   
+Decode      PC=3   HALT           R0=0    R1=0    R2=0    R3=0   
+Execute     PC=3   HALT           R0=0    R1=0    R2=0    R3=0   
+
+==================================================================
+T11 JUMP 15 (last valid address)
+Expected: HALT at 15 runs, PC=16
+------------------------------------------------------------------
+-------------------------------------------------------------
+Fetch       PC=1   JUMP 15        R0=0    R1=0    R2=0    R3=0   
+Decode      PC=1   JUMP 15        R0=0    R1=0    R2=0    R3=0   
+Execute     PC=15  JUMP 15        R0=0    R1=0    R2=0    R3=0   
+Memory      PC=15  JUMP 15        R0=0    R1=0    R2=0    R3=0   
+Write Back  PC=15  JUMP 15        R0=0    R1=0    R2=0    R3=0   
+Fetch       PC=16  HALT           R0=0    R1=0    R2=0    R3=0   
+Decode      PC=16  HALT           R0=0    R1=0    R2=0    R3=0   
+Execute     PC=16  HALT           R0=0    R1=0    R2=0    R3=0   
+
+==================================================================
+T12 Invalid JUMP 16
+Expected: Rejected in Decode, CPU stopped
+------------------------------------------------------------------
+-------------------------------------------------------------
+Fetch       PC=1   JUMP 16        R0=0    R1=0    R2=0    R3=0   
+Error: invalid jump address in JUMP 16 -> CPU stopped
+
+==================================================================
+T13 Invalid JUMP -1
+Expected: Rejected in Decode, CPU stopped
+------------------------------------------------------------------
+-------------------------------------------------------------
+Fetch       PC=1   JUMP -1        R0=0    R1=0    R2=0    R3=0   
+Error: invalid jump address in JUMP -1 -> CPU stopped
+
+==================================================================
+T14 Endless loop JUMP 0
+Expected: stops after 100 cycles
+------------------------------------------------------------------
+Fetch rows: 100
+Stopped after 100 cycles

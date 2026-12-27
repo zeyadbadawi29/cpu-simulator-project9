@@ -1,0 +1,124 @@
+Test Plan cases B-I, run on the final source files (tests/plan_tests.cpp)
+
+=== B. ADD / SUB  (M[10]=7, M[11]=3) ===
+Fetch       PC=1   LOAD R1, 10    R0=0    R1=0    R2=0    R3=0   
+Decode      PC=1   LOAD R1, 10    R0=0    R1=0    R2=0    R3=0   
+Execute     PC=1   LOAD R1, 10    R0=0    R1=0    R2=0    R3=0   
+Memory      PC=1   LOAD R1, 10    R0=0    R1=0    R2=0    R3=0   
+Write Back  PC=1   LOAD R1, 10    R0=0    R1=7    R2=0    R3=0   
+
+Fetch       PC=2   LOAD R2, 11    R0=0    R1=7    R2=0    R3=0   
+Decode      PC=2   LOAD R2, 11    R0=0    R1=7    R2=0    R3=0   
+Execute     PC=2   LOAD R2, 11    R0=0    R1=7    R2=0    R3=0   
+Memory      PC=2   LOAD R2, 11    R0=0    R1=7    R2=0    R3=0   
+Write Back  PC=2   LOAD R2, 11    R0=0    R1=7    R2=3    R3=0   
+
+Fetch       PC=3   ADD R1, R2     R0=0    R1=7    R2=3    R3=0   
+Decode      PC=3   ADD R1, R2     R0=0    R1=7    R2=3    R3=0   
+Execute     PC=3   ADD R1, R2     R0=0    R1=10   R2=3    R3=0   
+Memory      PC=3   ADD R1, R2     R0=0    R1=10   R2=3    R3=0   
+Write Back  PC=3   ADD R1, R2     R0=0    R1=10   R2=3    R3=0   
+
+Fetch       PC=4   SUB R1, R2     R0=0    R1=10   R2=3    R3=0   
+Decode      PC=4   SUB R1, R2     R0=0    R1=10   R2=3    R3=0   
+Execute     PC=4   SUB R1, R2     R0=0    R1=7    R2=3    R3=0   
+Memory      PC=4   SUB R1, R2     R0=0    R1=7    R2=3    R3=0   
+Write Back  PC=4   SUB R1, R2     R0=0    R1=7    R2=3    R3=0   
+
+Fetch       PC=5   HALT           R0=0    R1=7    R2=3    R3=0   
+Decode      PC=5   HALT           R0=0    R1=7    R2=3    R3=0   
+Execute     PC=5   HALT           R0=0    R1=7    R2=3    R3=0   
+-> PC=5 R0=0 R1=7 R2=3 R3=0 running=false
+
+=== C. Direct JUMP 5  (M[10]=7, M[11]=3) ===
+Fetch       PC=1   JUMP 5         R0=0    R1=0    R2=0    R3=0   
+Decode      PC=1   JUMP 5         R0=0    R1=0    R2=0    R3=0   
+Execute     PC=5   JUMP 5         R0=0    R1=0    R2=0    R3=0   
+Memory      PC=5   JUMP 5         R0=0    R1=0    R2=0    R3=0   
+Write Back  PC=5   JUMP 5         R0=0    R1=0    R2=0    R3=0   
+
+Fetch       PC=6   LOAD R1, 11    R0=0    R1=0    R2=0    R3=0   
+Decode      PC=6   LOAD R1, 11    R0=0    R1=0    R2=0    R3=0   
+Execute     PC=6   LOAD R1, 11    R0=0    R1=0    R2=0    R3=0   
+Memory      PC=6   LOAD R1, 11    R0=0    R1=0    R2=0    R3=0   
+Write Back  PC=6   LOAD R1, 11    R0=0    R1=3    R2=0    R3=0   
+
+Fetch       PC=7   HALT           R0=0    R1=3    R2=0    R3=0   
+Decode      PC=7   HALT           R0=0    R1=3    R2=0    R3=0   
+Execute     PC=7   HALT           R0=0    R1=3    R2=0    R3=0   
+-> PC=7 R0=0 R1=3 R2=0 R3=0 running=false
+
+=== D. Zero result  (M[10]=4) ===
+Fetch       PC=1   LOAD R1, 10    R0=0    R1=0    R2=0    R3=0   
+Decode      PC=1   LOAD R1, 10    R0=0    R1=0    R2=0    R3=0   
+Execute     PC=1   LOAD R1, 10    R0=0    R1=0    R2=0    R3=0   
+Memory      PC=1   LOAD R1, 10    R0=0    R1=0    R2=0    R3=0   
+Write Back  PC=1   LOAD R1, 10    R0=0    R1=4    R2=0    R3=0   
+
+Fetch       PC=2   LOAD R2, 10    R0=0    R1=4    R2=0    R3=0   
+Decode      PC=2   LOAD R2, 10    R0=0    R1=4    R2=0    R3=0   
+Execute     PC=2   LOAD R2, 10    R0=0    R1=4    R2=0    R3=0   
+Memory      PC=2   LOAD R2, 10    R0=0    R1=4    R2=0    R3=0   
+Write Back  PC=2   LOAD R2, 10    R0=0    R1=4    R2=4    R3=0   
+
+Fetch       PC=3   SUB R1, R2     R0=0    R1=4    R2=4    R3=0   
+Decode      PC=3   SUB R1, R2     R0=0    R1=4    R2=4    R3=0   
+Execute     PC=3   SUB R1, R2     R0=0    R1=0    R2=4    R3=0   
+Memory      PC=3   SUB R1, R2     R0=0    R1=0    R2=4    R3=0   
+Write Back  PC=3   SUB R1, R2     R0=0    R1=0    R2=4    R3=0   
+
+Fetch       PC=4   HALT           R0=0    R1=0    R2=4    R3=0   
+Decode      PC=4   HALT           R0=0    R1=0    R2=4    R3=0   
+Execute     PC=4   HALT           R0=0    R1=0    R2=4    R3=0   
+-> PC=4 R0=0 R1=0 R2=4 R3=0 running=false
+
+=== E. Register bounds, isolated calls ===
+doADD(-1,1): Error: invalid register index in ADD -> CPU stopped
+-> PC=0 R0=0 R1=5 R2=0 R3=0 running=false
+doSUB(-1,1): Error: invalid register index in SUB -> CPU stopped
+-> PC=0 R0=0 R1=5 R2=0 R3=0 running=false
+doADD(4,1): Error: invalid register index in ADD -> CPU stopped
+-> PC=0 R0=0 R1=5 R2=0 R3=0 running=false
+doSUB(4,1): Error: invalid register index in SUB -> CPU stopped
+-> PC=0 R0=0 R1=5 R2=0 R3=0 running=false
+doADD(1,-1): Error: invalid register index in ADD -> CPU stopped
+-> PC=0 R0=0 R1=5 R2=0 R3=0 running=false
+doSUB(1,-1): Error: invalid register index in SUB -> CPU stopped
+-> PC=0 R0=0 R1=5 R2=0 R3=0 running=false
+doADD(1,4): Error: invalid register index in ADD -> CPU stopped
+-> PC=0 R0=0 R1=5 R2=0 R3=0 running=false
+doSUB(1,4): Error: invalid register index in SUB -> CPU stopped
+-> PC=0 R0=0 R1=5 R2=0 R3=0 running=false
+doADD(0,3) with R0=7 R3=2: -> PC=0 R0=9 R1=0 R2=0 R3=2 running=true
+doSUB(0,3) with R0=7 R3=2: -> PC=0 R0=5 R1=0 R2=0 R3=2 running=true
+
+=== F. Jump bounds, isolated calls, start PC=3 ===
+doJUMP(0): -> PC=0 R0=0 R1=0 R2=0 R3=0 running=true
+doJUMP(15): -> PC=15 R0=0 R1=0 R2=0 R3=0 running=true
+doJUMP(-1): Error: invalid jump address -1 -> CPU stopped
+-> PC=3 R0=0 R1=0 R2=0 R3=0 running=false
+doJUMP(16): Error: invalid jump address 16 -> CPU stopped
+-> PC=3 R0=0 R1=0 R2=0 R3=0 running=false
+
+=== G. Invalid JUMP stops execution (target -1, then 16; M[10]=7) ===
+Fetch       PC=1   JUMP -1        R0=0    R1=0    R2=0    R3=0   
+Error: invalid jump address in JUMP -1 -> CPU stopped
+-> PC=1 R0=0 R1=0 R2=0 R3=0 running=false
+Fetch       PC=1   JUMP 16        R0=0    R1=0    R2=0    R3=0   
+Error: invalid jump address in JUMP 16 -> CPU stopped
+-> PC=1 R0=0 R1=0 R2=0 R3=0 running=false
+
+=== H. Valid upper boundary: JUMP 15, HALT at 15 ===
+Fetch       PC=1   JUMP 15        R0=0    R1=0    R2=0    R3=0   
+Decode      PC=1   JUMP 15        R0=0    R1=0    R2=0    R3=0   
+Execute     PC=15  JUMP 15        R0=0    R1=0    R2=0    R3=0   
+Memory      PC=15  JUMP 15        R0=0    R1=0    R2=0    R3=0   
+Write Back  PC=15  JUMP 15        R0=0    R1=0    R2=0    R3=0   
+
+Fetch       PC=16  HALT           R0=0    R1=0    R2=0    R3=0   
+Decode      PC=16  HALT           R0=0    R1=0    R2=0    R3=0   
+Execute     PC=16  HALT           R0=0    R1=0    R2=0    R3=0   
+-> PC=16 R0=0 R1=0 R2=0 R3=0 running=false
+
+=== I. Ordinary int values: R0=2, R3=7, doSUB(0,3) ===
+-> PC=0 R0=-5 R1=0 R2=0 R3=7 running=true
