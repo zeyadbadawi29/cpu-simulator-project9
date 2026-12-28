@@ -31,6 +31,7 @@ Shared by all members: 8. Final report · 9. Committee presentation
 | `docs/diagrams/` | CPU block diagram and five-stage flowchart (`.drawio` and `.png`) | 1 |
 | `tests/` | Test plan, test logs, `plan_tests.cpp`, and the six screenshots | 1, 6, 7 |
 | `reports/` | Task 7 report and the final report | 7, 8 |
+| `presentation/` | Committee presentation (`.pptx` and `.pdf`) | 9 |
 
 ## Instruction format
 | Instruction | Typed in the menu as | Meaning |
